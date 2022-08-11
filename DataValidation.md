@@ -7,6 +7,8 @@ zrq: 一些关于wpf数据验证的资料
 [youtube-1](https://www.youtube.com/watch?v=5KF0GGObuAQ)\
 [microsoft-如何：实现绑定验证](https://docs.microsoft.com/en-us/dotnet/desktop/wpf/data/how-to-implement-binding-validation?view=netframeworkdesktop-4.8)\
 [stackoverflow](https://stackoverflow.com/questions/19539492/implement-validation-for-wpf-textboxes)
+[System.ComponentModel.DataAnnotations](https://docs.microsoft.com/en-us/dotnet/api/system.componentmodel.dataannotations?view=net-6.0)
+[提供Behavior自定义相应效果](https://blog.csdn.net/SQWH_SSGS/article/details/113662688)
 
 对于数据验证, 大概有以下几种形式
 
@@ -17,7 +19,7 @@ zrq: 一些关于wpf数据验证的资料
 其中 ValidationRule 目前又分为
 
 - 默认 ValidationRule
-- 自义定 ValidationRule
+- 自定义 ValidationRule
 - 库 System.ComponentModel.DataAnnotations 通过反射来实现
 
 具体代码看 [github](https://github.com/zrq-github/dotnet-framework/tree/main/ZRQ.WPF.Sample) 对应的仓库
@@ -74,10 +76,6 @@ MessageBox.Show(System.Windows.Controls.Validation.GetErrors(this.tb_Username)[0
 </TextBox>
 ```
 
-Validation.ErrorTemplate: 验证的错误模板, 可以执行错误的展现样式\
-Binding.ValidationRules: 绑定的一系列验证规则
-local:MinimumCharacterRule: 是自定义规则
-
 ```C#
 public class MinimumCharacterRule : ValidationRule
 {
@@ -92,7 +90,18 @@ public class MinimumCharacterRule : ValidationRule
 }
 ```
 
+Validation.ErrorTemplate: 验证的错误模板, 可以执行错误的展现样式\
+Binding.ValidationRules: 绑定的一系列验证规则\
+local:MinimumCharacterRule: 是自定义规则\
+ValidatesOnDataErrors: 如果不使用 Behavior 自定义响应效果 这个参数在这里不是必须的.
+
+
+
 **第二个例子**:
 
 具体参考 Validation_ByINotifyDataErrorInfo 这个项目\
 需使用库 System.ComponentModel.DataAnnotations.dll
+
+## 一些问题
+
+- 对于自定义异常, 如果写在了xaml中,如果验证失败,是不会调用set方法的.
