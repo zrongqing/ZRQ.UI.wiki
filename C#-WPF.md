@@ -35,11 +35,9 @@
 </ComboBox.ItemTemplate>
 ```
 
-
-
 ## DataGrid控件
 
-**官方文档**
+**官方文档**:
 
 [DataGrid 类 (System.Windows.Controls) | Microsoft Docs](https://docs.microsoft.com/zh-cn/dotnet/api/system.windows.controls.datagrid?view=windowsdesktop-6.0)
 
@@ -172,8 +170,6 @@ namespace Splash.WPF
 }
 ```
 
-
-
 ### DataGridComboBoxColumn绑定的数据无效
 
 参考：[WPF使用DataGridComboBoxColumn完成绑定 - Lekko.Li - 博客园 (cnblogs.com)](https://www.cnblogs.com/lekko/archive/2012/11/23/2784789.html)
@@ -201,10 +197,6 @@ namespace Splash.WPF
     </Style>
 </DataGridComboBoxColumn.ElementStyle>
 ```
-
-
-
-
 
 ## TreeView控件
 
@@ -284,14 +276,6 @@ public void GoDeepFindNode(int i,TreeViewItem t)//i为节点中自定义对象�
 }
 ```
 
-
-
-
-
-
-
-
-
 ## 数据绑定
 
 ## TreeView/ListView 实时更新
@@ -304,13 +288,9 @@ public void GoDeepFindNode(int i,TreeViewItem t)//i为节点中自定义对象�
 new ObservableCollection<ScanCollection>();
 ```
 
-
-
 ## XAML
 
 **官方教程** ：[XAML 样式 - Windows apps | Microsoft Docs](https://docs.microsoft.com/zh-cn/windows/apps/design/style/xaml-styles)
-
-
 
 ### 如何使用多个资源文件
 
@@ -323,8 +303,6 @@ new ObservableCollection<ScanCollection>();
     </ResourceDictionary>
 </Window.Resources>
 ```
-
-
 
 ### 引用资源文件的方式
 
@@ -353,9 +331,7 @@ pack://application:,,,/images/my.jpg
 <Image Source="/images/my.jpg"/>
 ```
 
-
-
-**WPF调用资源图片**
+**WPF调用资源图片**:
 
 ```xaml
  imagePath = "pack://application:,,,/Solution;component/Properties/../images/star/my.jpg";
@@ -363,9 +339,7 @@ pack://application:,,,/images/my.jpg
 imageBrush.ImageSource = new BitmapImage(new Uri(imagePath, UriKind.RelativeOrAbsolute));
 ```
 
-
-
-**WPF引用外部项目资源的方法**
+**WPF引用外部项目资源的方法**:
 
 WPF中如果你使用的资源文件不是本程序集的，是另外的程序集，就可以这样做：
 1.引用要用的程序集，pack://application:,,,/程序集名称;component/路径 ，其中pack://application:,,,可以省略
@@ -378,29 +352,25 @@ WPF中如果你使用的资源文件不是本程序集的，是另外的程序�
 <Image Source="/Skin;component/image/you.png" />
 ```
 
-
-
 ### 如何调转到绑定的对象
 
 ```xaml
 d:DataContext="{d:DesignInstance viewModel:NetHeightPaneViewlModel}"
 ```
 
-
-
 ## Style样式
 
 慎用未指定的key的style样式
 
+```xml
     <!--TextBlock-->
     <Style TargetType="{x:Type TextBlock}">
         <Setter Property="VerticalAlignment" Value="Center"></Setter>
         <Setter Property="Height" Value="25"></Setter>
     </Style>
+```
 
 例如ComBox是一种复合控件，里面内置了 TextBlock，如果此时这么写，会造成Combox内置的TextBlock的属性也被更改，导致高度不对。
-
-
 
 ## 零散知识点
 
@@ -436,19 +406,16 @@ private static List<T> GetChildObjects<T>(DependencyObject obj) where T : Framew
 ```c#
 class Program
 {
-	private static Thread _thread;
-	static void Main(string[] args)
-	{
-		_thread = new Thread(TestClass.Show);
-		_thread.SetApartmentState(ApartmentState.STA);//设置为 STA 才能操做UI
-		_thread.Start();
-
-		Console.ReadLine();
-	}
+    private static Thread _thread;
+    static void Main(string[] args)
+    {
+        _thread = new Thread(TestClass.Show);
+        _thread.SetApartmentState(ApartmentState.STA);//设置为 STA 才能操做UI
+        _thread.Start();
+        Console.ReadLine();
+        }
 }
 ```
-
-
 
 ## 界面设计原则？
 
