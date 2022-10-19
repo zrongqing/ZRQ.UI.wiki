@@ -95,8 +95,6 @@ Binding.ValidationRules: 绑定的一系列验证规则\
 local:MinimumCharacterRule: 是自定义规则\
 ValidatesOnDataErrors: 如果不使用 Behavior 自定义响应效果 这个参数在这里不是必须的.
 
-
-
 **第二个例子**:
 
 具体参考 Validation_ByINotifyDataErrorInfo 这个项目\
